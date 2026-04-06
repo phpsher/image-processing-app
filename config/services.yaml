@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+# See also https://symfony.com/doc/current/service_container/import.html
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    upload_dir: '%env(resolve:UPLOAD_DIR)%'
+    processed_images_dir: '%env(resolve:PROCESSED_IMAGES_DIR)%'
+    font_path: '%env(FONT_PATH)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude: '../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}'
+
+    App\Service\SessionTaskManager:
+        arguments:
+            $requestStack: '@request_stack'
+
+    App\Service\ImageFileManager:
+        arguments:
+            $uploadDir: '%upload_dir%'
+            $processedImagesDir: '%processed_images_dir%'
+
+    App\Service\ApplyWatermarkService:
+        arguments:
+            $fontPath: '%font_path%'
+
+    App\Service\TaskStatusService: ~
