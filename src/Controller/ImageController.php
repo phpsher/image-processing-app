@@ -9,6 +9,7 @@ use App\Exception\UnsupportedImageExtension;
 use App\Exception\UnsupportedImageTaskTypeException;
 use App\Service\ImageFileManager;
 use App\Service\ImageProcessingService;
+use JsonException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -48,7 +49,7 @@ final class ImageController extends AbstractController
         $dto             = new UploadImageDto();
         $dto->type       = $request->request->get('type');
         $dto->image      = $request->files->get('image');
-        $dto->parameters = json_decode($request->request->get('parameters', '{}'), true);
+        $dto->parameters = json_decode($request->request->get('parameters', '{}'), true, JSON_THROW_ON_ERROR);
 
         $errors = $this->validator->validate($dto);
         if (count($errors) > 0) {
@@ -70,6 +71,7 @@ final class ImageController extends AbstractController
         } catch (
             InvalidImageParameterException|
             UnsupportedImageExtension|
+            JsonException |
             UnsupportedImageTaskTypeException $e
         ) {
             return $this->json(['error' => $e->getMessage()], 400);
