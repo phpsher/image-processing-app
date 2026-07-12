@@ -19,7 +19,7 @@ services:
       - "8000:80"
     volumes:
       - ./:/var/www
-      - ./docker/nginx/:/etc/nginx/conf.d/
+      - /docker/nginx/nginx.conf:/etc/nginx/conf.d/:ro
     networks:
       - app-net
 
