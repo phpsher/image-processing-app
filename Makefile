@@ -3,7 +3,7 @@ APP_CONTAINER_NAME=image-processing-app
 up-d:
 	docker-compose up -d
 
-make up:
+up:
 	docker-compose up
 
 down:
