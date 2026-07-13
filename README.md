@@ -35,11 +35,8 @@ cd image-processing-app
 ```
 
 ```bash
-docker-compose up -d --build
-```
-
-```bash
-docker exec -it image-processing-app composer install
+make build
+make up-d
 ```
 
 ---
@@ -55,7 +52,7 @@ docker exec -it image-processing-app composer install
 ### Запуск воркера:
 
 ```bash
-docker exec -it image-processing-app php bin/console messenger:consume async -vv
+make worker
 ```
 
 > Без запущенного воркера задачи обрабатываться не будут.
@@ -81,16 +78,18 @@ docker exec -it image-processing-app php bin/console messenger:consume async -vv
 ```bash
 curl -X POST http://localhost:8000/upload \
   -F "image=@image.jpg" \
-  -F "type=resize" \
-  -F 'parameters={"width":300,"height":200}'
+  -F "type=set_watermark" \
+  -F 'parameters={"watermark_text": "some text"}'
 ```
 
 #### Response:
 
 ```json
 {
-  "taskId": "uuid",
-  "status": "pending"
+    "message": "Upload successfully",
+    "data": {
+        "taskId": "e7f8c9d0-1a2b-3c4d-5e6f-7g8h9i0j1k2l"
+    }
 }
 ```
 
