@@ -3,7 +3,7 @@ framework:
         default_bus: messenger.bus.default
 
         transports:
-            redis_async:
+            async:
                 dsn: 'redis://redis:6379/messages'
                 # d sn: '%env(MESSENGER_TRANSPORT_DSN)'
                 options:
@@ -11,7 +11,7 @@ framework:
                 serializer: messenger.transport.native_php_serializer
 
         routing:
-            'App\Message\ApplyWatermarkMessage': redis_async
+            'App\Message\ApplyWatermarkMessage': async
 
 # when@test:
 #    framework:
